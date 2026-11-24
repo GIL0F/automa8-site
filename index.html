@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<script>document.documentElement.classList.add('js')</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automa8: automação para pequenos negócios</title>
+<meta name="description" content="Resumo do dia às 8h, cobrança no dia certo e planilha que se atualiza sozinha. Automação com segurança para comércios, escritórios e autônomos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Automa8: automação para pequenos negócios">
+<meta property="og:description" content="Sua rotina no automático, com segurança e dentro da LGPD.">
+<meta property="og:image" content="assets/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F1FF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- quando o domínio estiver no ar: <link rel="canonical" href="https://automa8.com.br/"> -->
+<link rel="preload" href="assets/fonts/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/otto/acenando.webp" as="image">
+<style>
+/* Automa8: identidade (kit v1.0) — roxo #7C3AED, azul #2563EB, navy #1C1838, lavanda #F4F1FF, branco.
+   Títulos em Poppins 800 caixa alta, texto em Work Sans. Fundos lisos. Otto nunca espelhado. */
+@font-face{font-family:"Poppins";font-weight:800;font-display:swap;src:url(assets/fonts/poppins-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Poppins";font-weight:800;font-display:swap;src:url(assets/fonts/poppins-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Work Sans";font-weight:100 900;font-display:swap;src:url(assets/fonts/work-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Work Sans";font-weight:100 900;font-display:swap;src:url(assets/fonts/work-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF}
+:root{--roxo:#7C3AED;--roxo-esc:#5B21B6;--azul:#2563EB;--navy:#1C1838;--lav:#F4F1FF;--lav2:#E9E3FF;--branco:#fff;--texto2:#45425E;--linha:#DDD6F5;--wrap:1280px;--pad:clamp(20px,5.5vw,80px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--lav);color:var(--navy);font:400 17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.display{font-family:"Poppins","Work Sans",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;margin:0}
+.wrap{max-width:calc(var(--wrap) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:12px;font:500 16px/1 "Work Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
+.btn--roxo{background:var(--roxo);color:#fff}.btn--roxo:hover{background:var(--roxo-esc)}
+.btn--claro{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--linha)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
+.label{font-size:14px;font-weight:500;color:var(--roxo)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 14px;border-radius:8px;z-index:50}.skip:focus{left:12px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(244,241,255,.94);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid var(--linha)}
+.nav .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:inline-flex;align-items:center;gap:3px;font:800 20px/1 "Poppins",sans-serif;letter-spacing:.02em;text-decoration:none}
+.logo img{width:15px;height:23px}
+.nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .2s;padding:4px 0}
+.nav ul a:hover{background-size:100% 1.5px}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media (max-width:860px){.nav ul{display:none}}
+@media (max-width:420px){.nav .btn{padding:0 14px;font-size:14px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--lav);min-height:min(900px,calc(100svh - 72px))}
+.hero .wrap{position:relative;z-index:1;padding-top:clamp(48px,8vh,96px);padding-bottom:72px}
+.hero h1{font-size:clamp(40px,7.4vw,108px);line-height:.95;max-width:13.5ch}
+.hero p{max-width:520px;margin:32px 0 0;font-size:clamp(17px,1.4vw,19px);color:var(--texto2)}
+.hero .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .otto{position:absolute;right:max(-60px,calc(50% - 760px));bottom:-120px;height:min(110%,940px);width:auto;z-index:0;pointer-events:none}
+@media (max-width:1100px){.hero{min-height:0}.hero .wrap{padding-bottom:0}.hero .otto{position:relative;display:block;right:auto;bottom:auto;height:auto;width:min(80%,400px);margin:24px auto 0}}
+
+/* seções */
+.sec{padding:clamp(72px,9vw,120px) 0}
+.sec--branco{background:#fff}.sec--escuro{background:var(--navy);color:var(--lav)}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,56px)}
+.cab h2{font-size:clamp(36px,5vw,64px);line-height:.95}
+.cab p{margin:0;max-width:440px;color:var(--texto2)}
+
+/* serviços */
+.servicos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.servico{background:var(--lav);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.servico svg{width:28px;height:28px;color:var(--roxo)}
+.servico h3{font-size:20px;line-height:1.05}
+.servico p{margin:0;font-size:16px;color:var(--texto2)}
+.nota{margin:24px 0 0;color:var(--texto2)}
+@media (max-width:1100px){.servicos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.servicos{grid-template-columns:minmax(0,1fr)}}
+
+/* planos */
+.planos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:150px}
+.plano{position:relative;text-align:left;font:inherit;color:var(--navy);cursor:pointer;border:0;border-radius:24px;padding:28px;background:var(--lav);display:flex;flex-direction:column;gap:10px;min-height:250px;transition:background .25s,color .25s,transform .15s}
+.plano:hover{transform:translateY(-2px)}
+.plano .quem{font-size:14px;font-weight:500;color:var(--texto2)}
+.plano .nome{font:800 26px/1 "Poppins",sans-serif;text-transform:uppercase}
+.plano .desc{font-size:16px;color:var(--texto2)}
+.plano .preco{margin-top:auto;padding-top:18px;border-top:1px solid var(--linha);font-size:15px;font-weight:500}
+.plano[aria-pressed="true"]{background:var(--roxo);color:#fff}
+.plano[aria-pressed="true"] .quem,.plano[aria-pressed="true"] .desc{color:#EDE7FF}
+.plano[aria-pressed="true"] .preco{border-color:#9F7AEA}
+.plano .otto{position:absolute;right:18px;bottom:calc(100% - 30px);height:190px;width:auto;pointer-events:none;opacity:0;transform:translateY(16px) scale(.9);transition:opacity .2s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.plano[aria-pressed="true"] .otto{opacity:1;transform:none}
+.planos-rodape{margin:28px 0 0;color:var(--texto2)}
+@media (max-width:1100px){.planos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:150px}}
+@media (max-width:600px){.planos{grid-template-columns:minmax(0,1fr);padding-top:0;row-gap:16px}.plano{padding-right:120px;min-height:0}.plano .otto,.plano .otto[style]{top:14px;right:10px;bottom:auto;height:120px!important}}
+
+/* exemplo */
+.exemplo{background:#fff;border-radius:32px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:1fr auto 1.2fr;align-items:center;gap:clamp(24px,4vw,56px);box-shadow:0 20px 50px rgba(124,58,237,.12)}
+.exemplo .otto{height:280px;width:auto;justify-self:center}
+.celular{width:230px;height:430px;background:var(--navy);border-radius:34px;padding:10px}
+.celular .tela{height:100%;background:var(--roxo);border-radius:26px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.msg{align-self:flex-start;max-width:90%;background:#fff;color:var(--navy);border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:14px;line-height:1.4}
+.msg--eu{align-self:flex-end;background:var(--lav);border-radius:16px 4px 16px 16px}
+.msg time{display:block;text-align:right;font-size:12px;color:#6C6A85;margin-top:2px}
+.exemplo h2{font-size:clamp(34px,4vw,52px);line-height:.95;margin-top:6px}
+.exemplo p{color:var(--texto2);margin:18px 0 24px}
+@media (max-width:900px){.exemplo{grid-template-columns:minmax(0,1fr)}.exemplo .otto{display:none}.celular{justify-self:center}}
+
+/* processo */
+.etapas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.etapa{border-top:2px solid var(--navy);padding-top:22px}
+.etapa .num{font:800 15px/1 "Poppins",sans-serif;color:var(--roxo)}
+.etapa h3{font-size:clamp(22px,2.2vw,28px);line-height:1;margin:12px 0}
+.etapa p{margin:0;color:var(--texto2)}
+@media (max-width:800px){.etapas{grid-template-columns:minmax(0,1fr);gap:36px}}
+
+/* segurança */
+.seg{position:relative;overflow:hidden;min-height:560px}
+.seg h2{font-size:clamp(40px,6vw,76px);line-height:.95;max-width:10ch;position:relative;z-index:1}
+.seg .lado{position:absolute;right:var(--pad);top:200px;text-align:right;font:800 clamp(20px,2.2vw,30px)/1.05 "Poppins",sans-serif;text-transform:uppercase;z-index:1}
+.seg .base{position:relative;z-index:1;margin-top:150px;font:800 26px/1.05 "Poppins",sans-serif;text-transform:uppercase}
+.seg ul{position:relative;z-index:1;list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;max-width:420px;color:#D8D4EE}
+.seg .otto{position:absolute;left:50%;bottom:-60px;transform:translateX(-42%);height:540px;width:auto;pointer-events:none}
+@media (max-width:1000px){.seg .lado{position:static;text-align:left;margin-top:24px}.seg .otto{position:relative;left:auto;transform:none;height:340px;margin:24px auto -60px}.seg .base{margin-top:28px}}
+
+/* contato */
+.contato{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);align-items:start}
+.contato h2{font-size:clamp(36px,5vw,60px);line-height:.95}
+.contato .texto>p{color:var(--texto2);margin:20px 0 28px}
+.prazos{list-style:none;margin:0;padding:0}
+.prazos li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.prazos b{font-weight:500}
+form{background:#fff;border-radius:28px;padding:clamp(24px,3.5vw,40px);display:grid;gap:18px;box-shadow:0 20px 50px rgba(124,58,237,.10)}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+input,textarea{width:100%;font:16px/1.4 "Work Sans",sans-serif;color:var(--navy);padding:14px 16px;border-radius:12px;border:1.5px solid var(--linha);background:#fff}
+input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+.erro{color:#B42318;font-size:14px;margin:6px 0 0}
+.form-status{margin:0;font-size:14px;color:var(--texto2)}
+@media (max-width:900px){.contato{grid-template-columns:minmax(0,1fr)}}
+
+/* rodapé */
+.rodape{background:var(--lav);color:var(--texto2);padding:56px 0 36px;border-top:1px solid var(--linha)}
+.rodape .banner{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,28px);color:var(--navy)}
+.banner__otto{height:clamp(110px,14vw,170px);width:auto}
+.banner__marca{margin:0;display:flex;align-items:center;gap:.04em;font:800 clamp(40px,6vw,76px)/1 "Poppins",sans-serif;letter-spacing:-.01em}
+.banner__marca img{height:.92em;width:auto}
+.banner__frase{margin:8px 0 0;font-size:clamp(14px,1.5vw,19px);font-weight:500;color:var(--texto2)}
+.rodape .linhas{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:1px solid var(--linha);font-size:15px}
+.rodape .logo{color:var(--navy)}
+.rodape nav{display:flex;gap:24px;flex-wrap:wrap}
+.rodape nav a{text-decoration:none}.rodape nav a:hover{color:var(--roxo)}
+
+/* ===== efeitos ===== */
+.js .reveal,.js .stagger>*{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in,.js .stagger.in>*{opacity:1;transform:none}
+.js .stagger.in>*:nth-child(2){transition-delay:.08s}.js .stagger.in>*:nth-child(3){transition-delay:.16s}.js .stagger.in>*:nth-child(4){transition-delay:.24s}.js .stagger.in>*:nth-child(5){transition-delay:.32s}
+.plano.in-ok{transition:background .25s,color .25s,transform .15s}
+/* entrada da primeira tela */
+.hero .linha{display:block;overflow:hidden;padding-bottom:.04em}
+.hero .linha>span{display:inline-block;animation:sobeTexto .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .linha:nth-child(2)>span{animation-delay:.12s}
+.hero p,.hero .acoes{animation:aparece .8s .35s ease both}.hero .acoes{animation-delay:.48s}
+.hero .otto{animation:ottoEntra 1.1s .2s cubic-bezier(.2,.8,.2,1) both}
+.hero .otto-mexe{transition:transform .4s ease-out;will-change:transform}
+@keyframes sobeTexto{from{transform:translateY(105%)}to{transform:none}}
+@keyframes aparece{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ottoEntra{from{opacity:0;transform:translateY(90px) rotate(-4deg)}to{opacity:1;transform:none}}
+/* serviços: ícone mexe no hover */
+.servico{transition:transform .2s,box-shadow .2s}
+.servico:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(124,58,237,.14)}
+.servico:hover svg{animation:balanca .5s ease}
+@keyframes balanca{30%{transform:rotate(-12deg) scale(1.1)}60%{transform:rotate(8deg)}100%{transform:none}}
+/* botões: brilho que passa */
+.btn--roxo{position:relative;overflow:hidden}
+.btn--roxo::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%)}
+.btn--roxo:hover::after{transform:translateX(120%);transition:transform .6s ease}
+/* celular: mensagens chegam uma a uma */
+.digitando{display:none;align-self:flex-start;gap:4px;background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;margin:0}
+.digitando i{width:7px;height:7px;border-radius:50%;background:#A78BFA;animation:pisca 1s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+@keyframes pisca{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.js .exemplo .msg{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .4s,transform .45s cubic-bezier(.3,1.4,.5,1)}
+.js .exemplo .msg.on{opacity:1;transform:none}
+.js .exemplo .digitando.on{display:flex}
+/* processo: a linha se desenha */
+.etapa{border-top:0;position:relative}
+.etapa::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--navy);transform-origin:left;transform:scaleX(1)}
+.js .etapas .etapa::before{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .etapas.in .etapa::before{transform:scaleX(1)}
+.js .etapas.in .etapa:nth-child(2)::before{transition-delay:.2s}.js .etapas.in .etapa:nth-child(3)::before{transition-delay:.4s}
+/* segurança: Otto sobe e o escudo brilha */
+.js .seg .sobe{opacity:0;translate:0 120px;transition:opacity .8s,translate 1s cubic-bezier(.2,.8,.2,1)}
+.js .seg .sobe.in{opacity:1;translate:0 0}
+.seg::before{content:"";position:absolute;left:50%;bottom:-120px;width:620px;height:620px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.35),transparent 65%);animation:pulsa 4s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.55;transform:translateX(-50%) scale(.92)}}
+@media (prefers-reduced-motion:reduce){.js .reveal,.js .stagger>*,.js .exemplo .msg,.js .seg .sobe{opacity:1!important;transform:none!important;translate:none!important}.js .etapas .etapa::before{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Automa8, início">AUTOMA<img src="assets/logo-8.svg" alt=""></a>
+    <nav aria-label="Principal"><ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#seguranca">Segurança</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul></nav>
+    <a class="btn btn--roxo" href="#contato">Pedir diagnóstico</a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="topo" aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h"><span class="linha"><span>Sua rotina</span></span> <span class="linha"><span>no automático</span></span></h1>
+      <p>Planilha, cobrança, agenda, relatório: o que se repete todo dia, a gente automatiza e com segurança.</p>
+      <div class="acoes"><a class="btn btn--roxo" href="#contato">Pedir diagnóstico</a><a class="btn btn--claro" href="#planos">Ver os planos</a></div>
+    </div>
+    <img class="otto" src="assets/otto/acenando.webp" width="582" height="800" alt="Otto, o mascote da Automa8, acenando" fetchpriority="high">
+  </section>
+
+  <section class="sec sec--branco" id="servicos" aria-labelledby="servicos-h">
+    <div class="wrap">
+      <div class="cab reveal">
+        <h2 id="servicos-h">O que dá para<br>automatizar</h2>
+        <p>A gente sabe o que é perder horas com tarefa repetitiva. Por isso automatiza, com segurança e praticidade para o seu negócio.</p>
+      </div>
+      <div class="servicos stagger">
+        <article class="servico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><h3>Resumo diário</h3><p>Vendas, caixa e pendências do dia às 8h.</p></article>
+        <article class="servico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h3>Cobrança</h3><p>Lembrete antes do vencimento, com registro de quem pagou.</p></article>
+        <article class="servico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><h3>Agenda</h3><p>Confirmação do horário por mensagem um dia antes.</p></article>
+        <article class="servico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><h3>Notas e boletos</h3><p>Cada anexo do e-mail vai para a pasta certa.</p></article>
+        <article class="servico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg><h3>Estoque</h3><p>Aviso quando um item chega ao mínimo.</p></article>
+      </div>
+      <p class="nota">E muitas outras rotinas: relatórios, pedidos, planilhas e painéis.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--branco" id="planos" aria-labelledby="planos-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab reveal">
+        <h2 id="planos-h">Conheça<br>os planos</h2>
+        <p>Todo plano tem um valor de montagem e uma mensalidade. O preço sai depois do diagnóstico. Clique num plano para ver.</p>
+      </div>
+      <div class="planos stagger" role="group" aria-label="Planos">
+        <button class="plano" type="button" aria-pressed="false">
+          <img class="otto" src="assets/otto/apresenta.webp" width="546" height="800" alt="" loading="lazy">
+          <span class="quem">Autônomos</span><span class="nome">Start</span><span class="desc">Uma automação, como a confirmação da agenda.</span><span class="preco">Preço sob consulta</span>
+        </button>
+        <button class="plano" type="button" aria-pressed="true">
+          <img class="otto" src="assets/otto/sentado.webp" width="517" height="800" alt="" loading="lazy" style="height:172px">
+          <span class="quem">Pequeno comércio</span><span class="nome">Bom dia, chefe</span><span class="desc">Resumo diário e alerta de estoque.</span><span class="preco">Preço sob consulta</span>
+        </button>
+        <button class="plano" type="button" aria-pressed="false">
+          <img class="otto" src="assets/otto/pula.webp" width="569" height="800" alt="" loading="lazy">
+          <span class="quem">Escritórios e empresas</span><span class="nome">Gestão</span><span class="desc">Duas ou três automações e um painel.</span><span class="preco">Preço sob consulta</span>
+        </button>
+        <button class="plano" type="button" aria-pressed="false">
+          <img class="otto" src="assets/otto/pensa.webp" width="457" height="800" alt="" loading="lazy">
+          <span class="quem">Processos maiores</span><span class="nome">Sob medida</span><span class="desc">Cobrança com documentos e prazos, por exemplo.</span><span class="preco">Preço sob consulta</span>
+        </button>
+      </div>
+      <p class="planos-rodape"><a class="btn btn--roxo" href="#contato">Pedir diagnóstico</a></p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="exemplo-h">
+    <div class="wrap">
+      <div class="exemplo reveal">
+        <img class="otto" src="assets/otto/apontando.webp" width="169" height="277" alt="Otto apontando para o celular" loading="lazy">
+        <div class="celular" role="img" aria-label="Celular com a mensagem das 8h: 14 vendas ontem e 2 boletos vencendo hoje">
+          <div class="tela">
+            <p class="digitando"><i></i><i></i><i></i></p>
+            <p class="msg">Bom dia, chefe. Ontem foram 14 vendas.<time>08:00</time></p>
+            <p class="msg">2 boletos vencem hoje.<time>08:00</time></p>
+            <p class="msg msg--eu">Manda o lembrete.</p>
+          </div>
+        </div>
+        <div>
+          <span class="label">Um exemplo</span>
+          <h2 id="exemplo-h">O resumo<br>do dia às 8h</h2>
+          <p>Aqui o resumo chega no WhatsApp, mas a automação pode avisar por e-mail, gerar planilha, documento ou painel, do jeito que funcionar no seu negócio.</p>
+          <a class="btn btn--roxo" href="#planos">Ver os planos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--branco" id="processo" aria-labelledby="processo-h">
+    <div class="wrap">
+      <div class="cab reveal">
+        <h2 id="processo-h">Como<br>funciona</h2>
+        <p>Primeiro a gente entende a sua rotina. Só depois vem a automação.</p>
+      </div>
+      <div class="etapas stagger">
+        <div class="etapa"><span class="num">1</span><h3>Diagnóstico</h3><p>Uma conversa de 30 a 45 minutos sobre o seu dia. Em até 5 dias úteis, você recebe o que automatizar primeiro e o valor.</p></div>
+        <div class="etapa"><span class="num">2</span><h3>Montagem</h3><p>A solução usa peças já testadas, como leitor de planilha e envio de mensagem. Só o que é do seu negócio é feito do zero.</p></div>
+        <div class="etapa"><span class="num">3</span><h3>Acompanhamento</h3><p>A mensalidade cobre monitoramento, ajustes e melhorias. O que está incluído fica escrito no contrato.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--escuro seg" id="seguranca" aria-labelledby="seg-h">
+    <div class="wrap">
+      <h2 id="seg-h" class="reveal">Segurança em primeiro lugar</h2>
+      <ul>
+        <li>Acesso só para quem precisa.</li>
+        <li>Senhas guardadas em cofre, nunca em planilha ou conversa.</li>
+        <li>Backup diário com aviso se falhar.</li>
+      </ul>
+      <p class="base">Dentro<br>da LGPD</p>
+      <p class="lado">Dados<br>protegidos<br>sem complicação</p>
+    </div>
+    <img class="otto sobe" src="assets/otto/seguranca.webp" width="584" height="800" alt="Otto com escudo e cadeado" loading="lazy">
+  </section>
+
+  <section class="sec" id="contato" aria-labelledby="contato-h">
+    <div class="wrap contato reveal">
+      <div class="texto">
+        <h2 id="contato-h">Pedir<br>diagnóstico</h2>
+        <p>Conte qual tarefa mais toma o seu tempo. A gente responde e marca a conversa.</p>
+        <ul class="prazos">
+          <li><span>Resposta</span><b>até 1 dia útil</b></li>
+          <li><span>Conversa sobre a rotina</span><b>30 a 45 minutos</b></li>
+          <li><span>Proposta com plano e valor</span><b>até 5 dias úteis</b></li>
+        </ul>
+      </div>
+      <form id="form-diagnostico" novalidate>
+        <div><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required aria-describedby="e-nome"><p class="erro" id="e-nome" hidden>Escreva o seu nome.</p></div>
+        <div><label for="f-zap">WhatsApp</label><input id="f-zap" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-zap"><p class="erro" id="e-zap" hidden>Escreva o número com DDD.</p></div>
+        <div><label for="f-ramo">Ramo do negócio</label><input id="f-ramo" name="ramo" autocomplete="organization-title"></div>
+        <div><label for="f-tarefa">Tarefa que mais toma tempo</label><textarea id="f-tarefa" name="tarefa" rows="3" required aria-describedby="e-tarefa"></textarea><p class="erro" id="e-tarefa" hidden>Conte uma tarefa, como atualizar a planilha de estoque.</p></div>
+        <button class="btn btn--roxo" type="submit">Pedir diagnóstico</button>
+        <p class="form-status" role="status" id="form-status">Resposta em até um dia útil.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="banner">
+      <img class="banner__otto" src="assets/otto/acenando.webp" width="582" height="800" alt="" loading="lazy">
+      <div>
+        <p class="banner__marca">AUTOMA<img src="assets/logo-8-forte.svg" alt="8"></p>
+        <p class="banner__frase">Segurança e automação para pequenos negócios</p>
+      </div>
+    </div>
+    <div class="linhas">
+      <a class="logo" href="#topo" aria-label="Automa8 Tech, início">AUTOMA<img src="assets/logo-8.svg" alt=""></a>
+      <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#planos">Planos</a><a href="#processo">Como funciona</a><a href="#seguranca">Segurança</a><a href="#contato">Contato</a></nav>
+      <span>© 2026 Automa8 Tech</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  /* ===== CONFIGURAÇÃO: preencha antes de publicar =====
+     WHATSAPP: número com DDI e DDD, só dígitos (ex.: 5511999999999). Se preenchido, o formulário abre o WhatsApp com a mensagem pronta.
+     EMAIL: usado quando não há WhatsApp configurado (abre o app de e-mail da pessoa). */
+  const WHATSAPP = '';
+  const EMAIL = 'contato@automa8.com.br';
+
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // aparece ao rolar
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.classList.contains('exemplo')) conversa(); } }), { threshold: .2 });
+  document.querySelectorAll('.reveal, .stagger, .sobe').forEach(el => io.observe(el));
+
+  // celular: digitando..., depois as mensagens chegam uma a uma
+  function conversa() {
+    const tela = document.querySelector('.exemplo .tela'), dig = tela.querySelector('.digitando'), msgs = [...tela.querySelectorAll('.msg')];
+    if (calmo) { msgs.forEach(m => m.classList.add('on')); return; }
+    let t = 300;
+    msgs.forEach((m, i) => {
+      if (!m.classList.contains('msg--eu')) { setTimeout(() => { dig.classList.add('on'); tela.insertBefore(dig, m); }, t); t += 900; }
+      setTimeout(() => { dig.classList.remove('on'); m.classList.add('on'); }, t); t += 700;
+    });
+  }
+
+  // Otto da primeira tela acompanha o mouse, de leve
+  const ottoHero = document.querySelector('.hero .otto');
+  if (ottoHero && !calmo && matchMedia('(pointer: fine)').matches) {
+    ottoHero.addEventListener('animationend', () => {
+      ottoHero.classList.add('otto-mexe');
+      document.querySelector('.hero').addEventListener('pointermove', e => {
+        const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+        ottoHero.style.transform = 'translate(' + (x * 18).toFixed(1) + 'px,' + (y * 12).toFixed(1) + 'px) rotate(' + (x * 3).toFixed(2) + 'deg)';
+      });
+    }, { once: true });
+  }
+
+  // planos: um selecionado por vez, cada um com o seu Otto
+  const planos = document.querySelectorAll('.plano');
+  planos.forEach(p => p.addEventListener('click', () => planos.forEach(q => q.setAttribute('aria-pressed', String(q === p)))));
+
+  // formulário de diagnóstico
+  const form = document.getElementById('form-diagnostico');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let primeiro = null, erros = 0;
+    [['f-nome','e-nome',v => v.trim().length > 1], ['f-zap','e-zap',v => v.replace(/\D/g,'').length >= 10], ['f-tarefa','e-tarefa',v => v.trim().length > 2]].forEach(([id, eid, ok]) => {
+      const campo = document.getElementById(id), erro = document.getElementById(eid), valido = ok(campo.value);
+      erro.hidden = valido; campo.setAttribute('aria-invalid', String(!valido));
+      if (!valido) { erros++; primeiro = primeiro || campo; }
+    });
+    if (erros) { status.textContent = erros === 1 ? 'Falta 1 campo.' : 'Faltam ' + erros + ' campos.'; primeiro.focus(); return; }
+    const d = new FormData(form);
+    const texto = 'Olá, quero pedir um diagnóstico.\nNome: ' + d.get('nome') + '\nWhatsApp: ' + d.get('whatsapp') + '\nRamo: ' + (d.get('ramo') || '-') + '\nTarefa que mais toma tempo: ' + d.get('tarefa');
+    if (WHATSAPP) { window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto), '_blank', 'noopener'); status.textContent = 'Abrimos o WhatsApp com a sua mensagem. É só enviar.'; }
+    else { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Pedido de diagnóstico') + '&body=' + encodeURIComponent(texto); status.textContent = 'Abrimos o seu e-mail com a mensagem pronta. É só enviar.'; }
+  });
+}
+</script>
+</body>
+</html>
