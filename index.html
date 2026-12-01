@@ -83,12 +83,18 @@ h1,h2,h3,.display{font-family:"Poppins","Work Sans",sans-serif;font-weight:800;t
 .plano{position:relative;text-align:left;font:inherit;color:var(--navy);cursor:pointer;border:0;border-radius:24px;padding:28px;background:var(--lav);display:flex;flex-direction:column;gap:10px;min-height:250px;transition:background .25s,color .25s,transform .15s}
 .plano:hover{transform:translateY(-2px)}
 .plano .quem{font-size:14px;font-weight:500;color:var(--texto2)}
-.plano .nome{font:800 26px/1 "Poppins",sans-serif;text-transform:uppercase}
+.plano .nome{font:800 clamp(22px,1.9vw,26px)/1.05 "Poppins",sans-serif;text-transform:uppercase}
 .plano .desc{font-size:16px;color:var(--texto2)}
 .plano .preco{margin-top:auto;padding-top:18px;border-top:1px solid var(--linha);font-size:15px;font-weight:500}
 .plano[aria-pressed="true"]{background:var(--roxo);color:#fff}
 .plano[aria-pressed="true"] .quem,.plano[aria-pressed="true"] .desc{color:#EDE7FF}
 .plano[aria-pressed="true"] .preco{border-color:#9F7AEA}
+.plano .itens{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px;font-size:15px}
+.plano .itens li{display:flex;gap:8px;align-items:flex-start}
+.plano .itens li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--roxo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.plano[aria-pressed="true"] .itens li::before{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.3 2.3 4.7-5' fill='none' stroke='%237C3AED' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.planos-rodape{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap}
+
 .plano .otto{position:absolute;right:18px;bottom:calc(100% - 30px);height:190px;width:auto;pointer-events:none;opacity:0;transform:translateY(16px) scale(.9);transition:opacity .2s,transform .35s cubic-bezier(.3,1.5,.5,1)}
 .plano[aria-pressed="true"] .otto{opacity:1;transform:none}
 .planos-rodape{margin:28px 0 0;color:var(--texto2)}
@@ -244,27 +250,35 @@ input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 
     <div class="wrap">
       <div class="cab reveal">
         <h2 id="planos-h">Conheça<br>os planos</h2>
-        <p>Todo plano tem um valor de montagem e uma mensalidade. O preço sai depois do diagnóstico. Clique num plano para ver.</p>
+        <p>Todo plano começa com a implementação, que pode ser parcelada. O Partida é pagamento único; os outros têm mensalidade. O valor sai depois do diagnóstico.</p>
       </div>
       <div class="planos stagger" role="group" aria-label="Planos">
         <button class="plano" type="button" aria-pressed="false">
           <img class="otto" src="assets/otto/apresenta.webp" width="546" height="800" alt="" loading="lazy">
-          <span class="quem">Autônomos</span><span class="nome">Start</span><span class="desc">Uma automação, como a confirmação da agenda.</span><span class="preco">Preço sob consulta</span>
+          <span class="quem">Autônomos</span><span class="nome">Partida</span><span class="desc">Uma tarefa simples automatizada, rodando no seu computador.</span>
+          <ul class="itens"><li>1 automação</li><li>Garantia de 30 dias para ajustes</li><li>Sem mensalidade: a automação é sua</li></ul>
+          <span class="preco">Pagamento único · sob consulta</span>
         </button>
         <button class="plano" type="button" aria-pressed="true">
           <img class="otto" src="assets/otto/sentado.webp" width="517" height="800" alt="" loading="lazy" style="height:172px">
-          <span class="quem">Pequeno comércio</span><span class="nome">Bom dia, chefe</span><span class="desc">Resumo diário e alerta de estoque.</span><span class="preco">Preço sob consulta</span>
+          <span class="quem">Pequenos negócios</span><span class="nome">Ritmo</span><span class="desc">Automação acompanhada de perto, com relatório e alertas.</span>
+          <ul class="itens"><li>Até 2 automações</li><li>Monitoramento e backup</li><li>Relatório e alertas</li><li>2 ajustes por mês</li><li>Resposta em até 1 dia útil</li><li>Painel como adicional</li></ul>
+          <span class="preco">Implementação + mensalidade · sob consulta</span>
         </button>
         <button class="plano" type="button" aria-pressed="false">
           <img class="otto" src="assets/otto/pula.webp" width="569" height="800" alt="" loading="lazy">
-          <span class="quem">Escritórios e empresas</span><span class="nome">Gestão</span><span class="desc">Duas ou três automações e um painel.</span><span class="preco">Preço sob consulta</span>
+          <span class="quem">Escritórios e empresas</span><span class="nome">Piloto Automático</span><span class="desc">A rotina inteira no automático, com painel e conversa mensal.</span>
+          <ul class="itens"><li>Até 3 automações</li><li>Monitoramento e backup</li><li>Relatório e alertas</li><li>Painel (Power BI ou Grafana)</li><li>4 ajustes por mês</li><li>Resposta no mesmo dia útil</li><li>Conversa mensal de resultados</li></ul>
+          <span class="preco">Implementação + mensalidade · sob consulta</span>
         </button>
         <button class="plano" type="button" aria-pressed="false">
           <img class="otto" src="assets/otto/pensa.webp" width="457" height="800" alt="" loading="lazy">
-          <span class="quem">Processos maiores</span><span class="nome">Sob medida</span><span class="desc">Cobrança com documentos e prazos, por exemplo.</span><span class="preco">Preço sob consulta</span>
+          <span class="quem">Projetos grandes</span><span class="nome">Sob medida</span><span class="desc">Processos maiores, como cobrança com documentos e prazos.</span>
+          <ul class="itens"><li>Automações conforme o projeto</li><li>Tudo do Piloto Automático</li><li>Ajustes e prazos definidos em contrato</li></ul>
+          <span class="preco">Implementação + mensalidade · sob consulta</span>
         </button>
       </div>
-      <p class="planos-rodape"><a class="btn btn--roxo" href="#contato">Pedir diagnóstico</a></p>
+      <p class="planos-rodape">Precisa de mais uma automação ou de um painel no Ritmo? Dá para somar ao plano. <a class="btn btn--roxo" href="#contato">Pedir diagnóstico</a></p>
     </div>
   </section>
 
