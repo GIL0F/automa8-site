@@ -137,6 +137,12 @@ h1,h2,h3,.display{font-family:"Poppins","Work Sans",sans-serif;font-weight:800;t
 .prazos{list-style:none;margin:0;padding:0}
 .prazos li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha)}
 .prazos b{font-weight:500}
+.canais{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.canais a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border-radius:12px;background:#fff;color:var(--navy);text-decoration:none;font-weight:500;overflow-wrap:anywhere;transition:background .2s,color .2s}
+.canais a:hover{background:var(--roxo);color:#fff}
+.canais small{display:block;font-size:12px;font-weight:400;opacity:.75}
+.rodape .canais-rodape{display:flex;flex-wrap:wrap;gap:8px 20px}
+.rodape .canais-rodape a{color:inherit}
 form{background:#fff;border-radius:28px;padding:clamp(24px,3.5vw,40px);display:grid;gap:18px;box-shadow:0 20px 50px rgba(124,58,237,.10)}
 label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
 input,textarea{width:100%;font:16px/1.4 "Work Sans",sans-serif;color:var(--navy);padding:14px 16px;border-radius:12px;border:1.5px solid var(--linha);background:#fff}
@@ -342,6 +348,11 @@ input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 
           <li><span>Conversa sobre a rotina</span><b>30 a 45 minutos</b></li>
           <li><span>Proposta com plano e valor</span><b>até 5 dias úteis</b></li>
         </ul>
+        <ul class="canais" aria-label="Outros canais de contato">
+          <li id="canal-zap" hidden><a target="_blank" rel="noopener"><span><small>WhatsApp</small><span class="canal-zap-num"></span></span></a></li>
+          <li><a href="mailto:automa8.techh@gmail.com"><span><small>E-mail</small>automa8.techh@gmail.com</span></a></li>
+          <li><a href="https://instagram.com/automa8.tech" target="_blank" rel="noopener"><span><small>Instagram</small>@automa8.tech</span></a></li>
+        </ul>
       </div>
       <form id="form-diagnostico" novalidate>
         <div><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required aria-describedby="e-nome"><p class="erro" id="e-nome" hidden>Escreva o seu nome.</p></div>
@@ -367,6 +378,7 @@ input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 
     <div class="linhas">
       <a class="logo" href="#topo" aria-label="Automa8 Tech, início">AUTOMA<img src="assets/logo-8.svg" alt=""></a>
       <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#planos">Planos</a><a href="#processo">Como funciona</a><a href="#seguranca">Segurança</a><a href="#contato">Contato</a></nav>
+      <nav class="canais-rodape" aria-label="Contato"><a href="mailto:automa8.techh@gmail.com">automa8.techh@gmail.com</a><a href="https://instagram.com/automa8.tech" target="_blank" rel="noopener">Instagram @automa8.tech</a></nav>
       <span>© 2026 Automa8 Tech</span>
     </div>
   </div>
@@ -379,6 +391,14 @@ input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 
      EMAIL: usado quando não há WhatsApp configurado (abre o app de e-mail da pessoa). */
   const WHATSAPP = '';
   const EMAIL = 'automa8.techh@gmail.com';
+
+  // canal de WhatsApp na seção de contato: só aparece quando o número estiver configurado
+  if (WHATSAPP) {
+    const zap = document.getElementById('canal-zap'), n = WHATSAPP.replace(/^55/, '');
+    zap.querySelector('a').href = 'https://wa.me/' + WHATSAPP;
+    zap.querySelector('.canal-zap-num').textContent = '(' + n.slice(0, 2) + ') ' + n.slice(2, -4) + '-' + n.slice(-4);
+    zap.hidden = false;
+  }
 
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -428,7 +448,7 @@ input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 
     const d = new FormData(form);
     const texto = 'Olá, quero pedir um diagnóstico.\nNome: ' + d.get('nome') + '\nWhatsApp: ' + d.get('whatsapp') + '\nRamo: ' + (d.get('ramo') || '-') + '\nTarefa que mais toma tempo: ' + d.get('tarefa');
     if (WHATSAPP) { window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto), '_blank', 'noopener'); status.textContent = 'Abrimos o WhatsApp com a sua mensagem. É só enviar.'; }
-    else { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Pedido de diagnóstico') + '&body=' + encodeURIComponent(texto); status.textContent = 'Abrimos o seu e-mail com a mensagem pronta. É só enviar.'; }
+    else { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Pedido de diagnóstico') + '&body=' + encodeURIComponent(texto); status.textContent = 'Abrimos o seu e-mail com a mensagem pronta. É só enviar. Se nada abriu, escreva para ' + EMAIL + '.'; }
   });
 }
 </script>
