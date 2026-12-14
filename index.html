@@ -98,6 +98,16 @@ h1,h2,h3,.display{font-family:"Poppins","Work Sans",sans-serif;font-weight:800;t
 .plano .otto{position:absolute;right:18px;bottom:calc(100% - 30px);height:190px;width:auto;pointer-events:none;opacity:0;transform:translateY(16px) scale(.9);transition:opacity .2s,transform .35s cubic-bezier(.3,1.5,.5,1)}
 .plano[aria-pressed="true"] .otto{opacity:1;transform:none}
 .planos-rodape{margin:28px 0 0;color:var(--texto2)}
+.adicionais{margin-top:48px}
+.adicionais h3{font-size:clamp(24px,2.4vw,32px);line-height:1}
+.adicionais-sub{margin:8px 0 20px;color:var(--texto2)}
+.adicionais-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.adicional{position:relative;border:1.5px solid var(--linha);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.adicional h4{margin:0;font:800 18px/1.1 "Poppins",sans-serif;text-transform:uppercase}
+.adicional p{margin:0;font-size:15px;color:var(--texto2)}
+.adicional--destaque{border-color:var(--roxo);background:var(--lav)}
+.adicional .selo{align-self:flex-start;font-size:12px;font-weight:500;color:#fff;background:var(--roxo);border-radius:999px;padding:3px 10px}
+@media (max-width:1100px){.adicionais-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1100px){.planos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:150px}}
 @media (max-width:600px){.planos{grid-template-columns:minmax(0,1fr);padding-top:0;row-gap:16px}.plano{padding-right:120px;min-height:0}.plano .otto,.plano .otto[style]{top:14px;right:10px;bottom:auto;height:120px!important}}
 
@@ -248,6 +258,10 @@ input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 
   .arraste .pontos{display:flex;gap:6px}
   .arraste .pontos i{width:8px;height:8px;border-radius:50%;background:var(--linha);transition:background .2s,width .2s}
   .arraste .pontos i.on{width:22px;border-radius:4px;background:var(--roxo)}
+  .adicionais{margin-top:36px}
+  .adicionais-grade{grid-template-columns:minmax(0,1fr);gap:10px}
+  .adicional{padding:18px;border-radius:16px}
+  .adicional h4{font-size:16px}
   .planos-rodape{margin-top:22px;font-size:15px}
   .planos-rodape .btn{width:100%}
 
@@ -350,13 +364,13 @@ input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 
         <button class="plano" type="button" aria-pressed="true">
           <img class="otto" src="assets/otto/sentado.webp" width="517" height="800" alt="" loading="lazy" style="height:172px">
           <span class="quem">Pequenos negócios</span><span class="nome">Ritmo</span><span class="desc">Automação acompanhada de perto, com relatório e alertas.</span>
-          <ul class="itens"><li>Até 2 automações</li><li>Monitoramento e backup</li><li>Relatório e alertas</li><li>2 ajustes por mês</li><li>Resposta em até 1 dia útil</li><li>Painel como adicional</li></ul>
+          <ul class="itens"><li>Até 2 automações</li><li>Monitoramento das automações e backup</li><li>Relatório e alertas</li><li>2 ajustes por mês</li><li>Resposta em até 1 dia útil</li><li>Painel como adicional</li></ul>
           <span class="preco">Implementação + mensalidade · sob consulta</span>
         </button>
         <button class="plano" type="button" aria-pressed="false">
           <img class="otto" src="assets/otto/pula.webp" width="569" height="800" alt="" loading="lazy">
           <span class="quem">Escritórios e empresas</span><span class="nome">Piloto Automático</span><span class="desc">A rotina inteira no automático, com painel e conversa mensal.</span>
-          <ul class="itens"><li>Até 3 automações</li><li>Monitoramento e backup</li><li>Relatório e alertas</li><li>Painel (Power BI ou Grafana)</li><li>4 ajustes por mês</li><li>Resposta no mesmo dia útil</li><li>Conversa mensal de resultados</li></ul>
+          <ul class="itens"><li>Até 3 automações</li><li>Monitoramento das automações e backup</li><li>Relatório e alertas</li><li>Painel (Power BI ou Grafana)</li><li>4 ajustes por mês</li><li>Resposta no mesmo dia útil</li><li>Conversa mensal de resultados</li></ul>
           <span class="preco">Implementação + mensalidade · sob consulta</span>
         </button>
         <button class="plano" type="button" aria-pressed="false">
@@ -367,7 +381,17 @@ input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 
         </button>
       </div>
       <p class="arraste" aria-hidden="true"><span>Arraste para ver os 4 planos →</span><span class="pontos"><i></i><i></i><i></i><i></i></span></p>
-      <p class="planos-rodape">Precisa de mais uma automação ou de um painel no Ritmo? Dá para somar ao plano. <a class="btn btn--roxo" href="#contato">Pedir diagnóstico</a></p>
+      <div class="adicionais reveal" aria-labelledby="adicionais-h">
+        <h3 id="adicionais-h">Adicionais</h3>
+        <p class="adicionais-sub">Serviços complementares que podem ser incluídos em qualquer plano.</p>
+        <div class="adicionais-grade">
+          <article class="adicional adicional--destaque"><span class="selo">Novo</span><h4>Monitoramento e segurança</h4><p>Monitoramento contínuo de computadores, conexão de internet, roteador, backup e domínio, com alertas preventivos e relatório mensal.</p></article>
+          <article class="adicional"><h4>Checkup de segurança</h4><p>Avaliação dos principais pontos de exposição do negócio, com relatório e prioridades de correção.</p></article>
+          <article class="adicional"><h4>Automação extra</h4><p>Inclusão de uma nova automação ao plano contratado, sem necessidade de mudança de plano.</p></article>
+          <article class="adicional"><h4>Painel no Ritmo</h4><p>Painel com os principais indicadores do negócio, disponível para consulta a qualquer momento.</p></article>
+        </div>
+      </div>
+      <p class="planos-rodape">O diagnóstico indica a combinação mais adequada para o seu negócio. <a class="btn btn--roxo" href="#contato">Pedir diagnóstico</a></p>
     </div>
   </section>
 
@@ -402,7 +426,7 @@ input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 
       <div class="etapas stagger">
         <div class="etapa"><span class="num">1</span><h3>Diagnóstico</h3><p>Uma conversa de 30 a 45 minutos sobre o seu dia. Em até 5 dias úteis, você recebe o que automatizar primeiro e o valor.</p></div>
         <div class="etapa"><span class="num">2</span><h3>Montagem</h3><p>A solução usa peças já testadas, como leitor de planilha e envio de mensagem. Só o que é do seu negócio é feito do zero.</p></div>
-        <div class="etapa"><span class="num">3</span><h3>Acompanhamento</h3><p>A mensalidade cobre monitoramento, ajustes e melhorias. O que está incluído fica escrito no contrato.</p></div>
+        <div class="etapa"><span class="num">3</span><h3>Acompanhamento</h3><p>A mensalidade cobre o monitoramento das automações, ajustes e melhorias. O que está incluído fica escrito no contrato.</p></div>
       </div>
     </div>
   </section>
@@ -414,6 +438,7 @@ input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 
         <li>Acesso só para quem precisa.</li>
         <li>Senhas guardadas em cofre, nunca em planilha ou conversa.</li>
         <li>Backup diário com aviso se falhar.</li>
+        <li>Monitoramento de computadores e rede, como adicional.</li>
       </ul>
       <p class="base">Dentro<br>da LGPD</p>
       <p class="lado">Dados<br>protegidos<br>sem complicação</p>
